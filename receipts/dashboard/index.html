@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="Engineering intelligence with evidence attached — every number links to the records it came from.">
+<style>__STYLES__</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-name">Engineering intelligence</div>
+      <div class="brand-sub" id="report-generated"></div>
+    </div>
+    <div class="nav-search">
+      <input id="nav-search" type="search" placeholder="Filter projects, repos, people…"
+             aria-label="Filter the navigation">
+    </div>
+    <nav id="nav" aria-label="Scope navigation"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-head">
+        <div>
+          <h1 class="scope-title" id="scope-title"></h1>
+          <div class="scope-meta" id="scope-meta"></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="theme-toggle" title="Switch between light and dark">Theme</button>
+          <button class="btn" id="print" title="Print or save as PDF">Print</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div class="drawer-scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Evidence for this metric">
+  <div class="drawer-head">
+    <button class="drawer-close" aria-label="Close evidence panel">&times;</button>
+    <div class="drawer-eyebrow" id="drawer-eyebrow"></div>
+    <h2 class="drawer-title" id="drawer-title"></h2>
+    <div class="drawer-value" id="drawer-value"></div>
+    <div class="drawer-chips" id="drawer-chips"></div>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script id="report-data" type="application/json">__REPORT__</script>
+<script>window.REPORT = JSON.parse(document.getElementById("report-data").textContent);</script>
+<script>__APP__</script>
+</body>
+</html>

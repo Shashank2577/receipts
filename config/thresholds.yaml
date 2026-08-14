@@ -1,0 +1,18 @@
+# Every judgement call in the report, in one place.
+#
+# These are the defaults. Uncomment to override. Whatever is in force is printed on the
+# dashboard's "Evidence & limits" tab and in every evidence pack, so a reader can disagree
+# with a number by disagreeing with the setting behind it.
+
+# rework_window_days: 21      # code rewritten inside this window counts as rework
+# large_pr_lines: 400         # past this, review research shows reviewers stop finding defects
+# trivial_commit_lines: 5     # at or below this, a commit counts as trivial
+# long_function_lines: 60     # past this, a function is hard to hold in your head
+# duplicate_window_lines: 6   # identical run of lines that counts as duplication
+# stale_branch_days: 90       # no activity for this long = abandoned
+# stale_pr_days: 30           # open change with no activity for this long = stalled
+# newcomer_days: 90           # tenure on THIS repository below which someone is a newcomer
+# recent_activity_days: 90    # window for "still active"
+# work_day_start_hour: 8      # start of normal working hours, author local time
+# work_day_end_hour: 19       # end of normal working hours
+# hotspot_top_n: 10           # how many files the hotspot concentration metric covers

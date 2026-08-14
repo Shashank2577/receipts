@@ -1,0 +1,40 @@
+# Analysis output
+out/
+receipts-demo/
+*.report.json
+
+# Mirror cache — can be tens of gigabytes at org scale
+.receipts-cache/
+.bench-cache/
+.bench-out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Legacy cache directory name, kept so an existing local cache from an earlier
+# version can never be committed by accident.
+.repo-intel-cache/
+
+# The superseded first-pass scripts, retained locally for reference only.
+legacy-poc/
+
+# Local scratch
+/tmp/
+*.log

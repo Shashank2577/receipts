@@ -1,0 +1,35 @@
+# Repo -> project mapping.
+#
+# GitHub has no cross-repository project concept on a Team plan, so this file is the
+# source of truth for it, and everything in the dashboard rolls up through it.
+#
+# A repository you collect but do not list here still appears, grouped under
+# "Unassigned repositories" — so a stale mapping is visible rather than silently
+# shrinking the report.
+#
+# Replace the examples below with your own. `receipts collect` works with no config
+# at all; this file only adds the project layer.
+projects:
+  Billing platform:
+    description: >
+      Customer billing, invoicing and dunning.
+    owner: Payments group
+    repos:
+      - your-org/billing-api
+      - your-org/billing-worker
+      - your-org/billing-web
+
+  Identity:
+    description: >
+      Authentication, accounts and permissions.
+    owner: Platform group
+    repos:
+      - your-org/identity-service
+      - your-org/identity-sdk
+
+  # A project can be a single repository. The layer exists so that leadership can
+  # read one number per initiative rather than one per repository.
+  Data warehouse:
+    owner: Data group
+    repos:
+      - your-org/warehouse-etl

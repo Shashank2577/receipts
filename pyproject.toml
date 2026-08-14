@@ -1,0 +1,106 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+# The distribution name differs from the import name because the bare `receipts`
+# name on PyPI was registered in 2014 by an unrelated, long-abandoned project.
+name = "repo-receipts"
+version = "0.1.0"
+description = "Engineering metrics for leadership, where every number ships with the evidence behind it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Shashank Saxena" }]
+keywords = [
+    "git", "metrics", "dora", "engineering-analytics", "code-review",
+    "ai-adoption", "developer-productivity", "code-churn", "bus-factor",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Typing :: Typed",
+]
+
+# Two dependencies, both boring and widely trusted. There is deliberately no AI
+# or model SDK here, and `tests/test_no_ai_dependency.py` fails the build if one
+# ever appears.
+dependencies = [
+    "requests>=2.28",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/receipts"
+Repository = "https://github.com/OWNER/receipts"
+Issues = "https://github.com/OWNER/receipts/issues"
+Changelog = "https://github.com/OWNER/receipts/blob/main/CHANGELOG.md"
+
+[project.scripts]
+receipts = "receipts.cli:run"
+
+[tool.hatch.build.targets.wheel]
+# The dashboard sources are inlined into the generated HTML at run time, so they
+# have to travel inside the wheel rather than sitting beside the checkout.
+packages = ["receipts"]
+artifacts = ["receipts/dashboard/*"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "receipts",
+    "tests",
+    "config",
+    "scripts",
+    "README.md",
+    "CAVEATS.md",
+    "CHANGELOG.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = [
+    "E501",    # line length is handled by the formatter
+    "B008",    # dataclass field defaults are used deliberately
+    "SIM108",  # explicit if/else is often clearer than a ternary here
+    # The filter predicates in model.py are a chain of early returns, one per
+    # condition. Collapsing the last one into `return not (...)` would make the
+    # chain read inconsistently for no gain.
+    "SIM103",
+    # Prose in the definitions and dashboard uses en dashes and typographic
+    # quotes on purpose; this is user-facing text, not identifiers.
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests deliberately use long descriptive strings and repeated fixtures.
+"tests/*" = ["E402", "RUF001", "C408", "RUF005", "RUF059", "SIM102"]
+# The definition modules are prose; long implicit string concatenation is the point.
+"receipts/definitions/*" = ["RUF001", "E501"]

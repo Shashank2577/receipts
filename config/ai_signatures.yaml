@@ -1,0 +1,21 @@
+# Extra AI-tool fingerprints, on top of the built-in patterns.
+#
+# The built-ins cover Claude Code, GitHub Copilot, Cursor, Aider, Windsurf, Devin, OpenAI
+# Codex, Gemini CLI, and a generic `AI-Assisted: <tool>` trailer. Defining anything here
+# REPLACES the built-in list, so copy the ones you still want.
+#
+# The highest-value change available: mandate a trailer through a commit-msg hook or a CI
+# check. From that day the AI signal stops being an inference and becomes ground truth.
+# See CAVEATS.md.
+
+signatures: []
+  # - tool: internal_assistant
+  #   label: Our internal assistant
+  #   pattern: 'Co-Authored-By:\s*Assistant\s*<assistant@yourorg\.com>'
+
+# Files whose presence proves a tool was deliberately configured. Unlike commit trailers
+# these cannot be switched off without deleting them, which makes them a useful
+# cross-check on a suspiciously low trace rate.
+artifact_files: []
+  # - tool: internal_assistant
+  #   path: .assistant/config.yml

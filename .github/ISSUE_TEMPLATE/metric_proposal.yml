@@ -1,0 +1,54 @@
+name: New metric proposal
+description: Propose a metric to add.
+labels: [metric]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every metric in receipts must be explainable to a non-technical reader and must carry
+        its own evidence. The questions below are the same ones the code requires, so
+        answering them here is most of the work.
+  - type: input
+    id: name
+    attributes:
+      label: What would you call it, in plain words?
+      placeholder: "Share of changes that shipped without a test"
+    validations: { required: true }
+  - type: textarea
+    id: plain
+    attributes:
+      label: Plain English — what is it, with no jargon at all?
+      description: Written for someone who has never opened a terminal.
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would a leader care? What decision does it change?
+    validations: { required: true }
+  - type: textarea
+    id: formula
+    attributes:
+      label: The arithmetic
+      placeholder: "count(X) / count(Y)"
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What specific records prove it?
+      description: A metric must be able to name the commits, pull requests or files behind it.
+    validations: { required: true }
+  - type: textarea
+    id: cannot
+    attributes:
+      label: What can this number NOT tell you?
+      description: Every proxy and inference must state its limits.
+    validations: { required: true }
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Evidence tier
+      options:
+        - measured (counted directly from git or the API)
+        - proxy (a stated convention standing in for the real thing)
+        - inferred (read from optional signals a tool may not leave)
+    validations: { required: true }

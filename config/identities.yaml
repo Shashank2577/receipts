@@ -1,0 +1,14 @@
+# Force-merge git identities that automation cannot safely infer.
+#
+# The resolver already merges: the same email address, a GitHub noreply address to a
+# corporate one via a matching full name, and accent/case variations of a name. It
+# deliberately will NOT merge on a bare first name, because collapsing every "chris" in a
+# large organisation into one person would understate key-person risk.
+#
+# Use this file for the remaining cases: a contractor address, a legacy account, a name
+# change. Left-hand side is the canonical display name.
+identities: {}
+  # Ash Hughes:
+  #   - ash@yourorg.com
+  #   - a.hughes@contractor.example
+  #   - ash@ash-macbook.local

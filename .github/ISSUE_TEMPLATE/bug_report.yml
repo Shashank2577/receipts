@@ -1,0 +1,49 @@
+name: Bug report
+description: Something produced a wrong number, crashed, or would not run.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a **metric looks wrong**, please run `receipts verify` for it first and paste the
+        output. That prints the formula, inputs, sample and the records behind the number,
+        which usually identifies the problem immediately:
+
+        ```
+        receipts verify --report out/report.json --metric quality.rework_rate --scope repo:org/name
+        ```
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact command you ran.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: receipts version
+      description: Output of `receipts --version`
+    validations: { required: true }
+  - type: input
+    id: python
+    attributes:
+      label: Python and OS
+      placeholder: "3.12.3 on macOS 15"
+    validations: { required: true }
+  - type: textarea
+    id: scale
+    attributes:
+      label: Scale
+      description: Roughly how many repositories and commits, if relevant.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you post
+      options:
+        - label: I have removed private repository names, author emails and internal URLs from any pasted output.
+          required: true

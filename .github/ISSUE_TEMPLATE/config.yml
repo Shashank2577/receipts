@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question about how a number is derived
+    url: https://github.com/OWNER/receipts/blob/main/CAVEATS.md
+    about: CAVEATS.md explains what each figure can and cannot support. Worth reading first.

@@ -1,0 +1,13 @@
+# Extra paths to exclude from line counts, on top of the built-in rules.
+#
+# The built-ins already exclude dependency locks, vendored trees, build output, generated
+# code, migrations, minified assets and binaries. Add anything specific to your codebase
+# that no human wrote — a checked-in SDK, a legacy tree nobody maintains, a large fixture
+# directory.
+#
+# Every exclusion appears with its line count and reason on the "Evidence & limits" tab,
+# so adding one here is visible rather than hidden.
+exclude_patterns: []
+  # - "^legacy/vendor-sdk/"
+  # - "^src/generated-clients/"
+  # - "\\.snap$"
